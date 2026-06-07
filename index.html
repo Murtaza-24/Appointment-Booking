@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect | Book an Appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                CareConnect
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" id="navBook">Book Appointment</button>
+                <button class="nav-btn" id="navMyApts">My Appointments</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        
+        <div id="viewBooking" class="view-section active">
+            
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">Step <span id="currentStep">1</span> of 4</div>
+            </div>
+
+            <section class="step-section active" id="step1">
+                <div class="section-header">
+                    <h2>Select a Doctor</h2>
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="doctorSearch" placeholder="Search by name or specialty...">
+                    </div>
+                </div>
+                <div class="doctor-grid" id="doctorGrid">
+                    </div>
+            </section>
+
+            <section class="step-section" id="step2">
+                <div class="section-header with-back">
+                    <button class="btn-icon back-btn" onclick="goToStep(1)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </button>
+                    <div>
+                        <h2>Select Date</h2>
+                        <p class="subtitle" id="selectedDoctorNameDate">Booking with Dr. Name</p>
+                    </div>
+                </div>
+                
+                <div class="calendar-wrapper">
+                    <div class="calendar-header">
+                        <button class="btn-icon" id="prevMonthBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                        <h3 id="currentMonthDisplay">Month Year</h3>
+                        <button class="btn-icon" id="nextMonthBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                    </div>
+                    <div class="calendar-grid days-row">
+                        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                    <div class="calendar-grid dates-grid" id="datesGrid">
+                        </div>
+                </div>
+            </section>
+
+            <section class="step-section" id="step3">
+                <div class="section-header with-back">
+                    <button class="btn-icon back-btn" onclick="goToStep(2)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </button>
+                    <div>
+                        <h2>Select Time</h2>
+                        <p class="subtitle" id="selectedDateDisplay">Selected Date</p>
+                    </div>
+                </div>
+
+                <div class="time-slots-container">
+                    <div class="slot-group">
+                        <h4>Morning</h4>
+                        <div class="slot-grid" id="morningSlots"></div>
+                    </div>
+                    <div class="slot-group">
+                        <h4>Afternoon</h4>
+                        <div class="slot-grid" id="afternoonSlots"></div>
+                    </div>
+                    <div class="slot-group">
+                        <h4>Evening</h4>
+                        <div class="slot-grid" id="eveningSlots"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="step-section" id="step4">
+                <div class="section-header with-back">
+                    <button class="btn-icon back-btn" onclick="goToStep(3)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </button>
+                    <div>
+                        <h2>Patient Details</h2>
+                        <p class="subtitle">Complete your booking</p>
+                    </div>
+                </div>
+
+                <div class="booking-summary-card">
+                    <div class="summary-doc" id="summaryDoc">Dr. Name • Specialty</div>
+                    <div class="summary-time" id="summaryTime">Date at Time</div>
+                </div>
+
+                <form class="patient-form" id="patientForm" novalidate>
+                    <div class="form-group">
+                        <label for="pName">Full Name *</label>
+                        <input type="text" id="pName" required placeholder="e.g. Jane Doe">
+                        <span class="error-msg">Please enter your full name.</span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pPhone">Phone Number *</label>
+                            <input type="tel" id="pPhone" required placeholder="(555) 123-4567">
+                            <span class="error-msg">Please enter a valid phone number.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="pEmail">Email Address *</label>
+                            <input type="email" id="pEmail" required placeholder="jane@example.com">
+                            <span class="error-msg">Please enter a valid email.</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pReason">Reason for Visit *</label>
+                        <textarea id="pReason" rows="3" required placeholder="Briefly describe your symptoms or reason for visit..."></textarea>
+                        <span class="error-msg">Please provide a reason for your visit.</span>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">Confirm Appointment</button>
+                </form>
+            </section>
+
+            <section class="step-section confirmation-section" id="step5">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your appointment has been successfully scheduled.</p>
+                
+                <div class="booking-summary-card final-summary">
+                    <h4 id="confDocName">Dr. Name</h4>
+                    <p id="confDocSpec" class="text-muted">Specialty</p>
+                    <div class="divider"></div>
+                    <div class="conf-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> <span id="confDate">Date</span></div>
+                    <div class="conf-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> <span id="confTime">Time</span></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-outline" onclick="addToCalendar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="12" y1="14" x2="12" y2="18"></line><line x1="10" y1="16" x2="14" y2="16"></line></svg> Add to Calendar</button>
+                    <button class="btn-primary" onclick="resetFlow()">Done</button>
+                </div>
+            </section>
+
+        </div>
+
+        <div id="viewMyApts" class="view-section">
+            <div class="section-header">
+                <h2>Upcoming Appointments</h2>
+            </div>
+            <div class="appointments-list" id="appointmentsList">
+                </div>
+            <div class="empty-state" id="emptyApts" style="display: none;">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+                <h3>No upcoming appointments</h3>
+                <p>You don't have any appointments scheduled at the moment.</p>
+                <button class="btn-primary" onclick="document.getElementById('navBook').click()">Book Now</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
